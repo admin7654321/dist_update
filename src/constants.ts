@@ -4,7 +4,7 @@ import { CapacitorUpdater } from '@capgo/capacitor-updater';
 import { Preferences } from '@capacitor/preferences';
 import { STORAGE_KEYS } from '@core/storageKeys';
 
-export const OTA_VERSION = '1.0.342';
+export const OTA_VERSION = '1.0.343';
 export const APK_VERSION = '1.0.103';
 export const CLOUDFLARE_AUTH_URL = 'https://entersave-auth.admin-a.workers.dev';
 export const CLOUDFLARE_ATTENDANCE_URL = 'https://entersave-attendance.admin-a.workers.dev';
@@ -178,8 +178,18 @@ export const DRIVER_SUB_JOBS = [
   'سائق قريدر',
   'سائق لوبد',
   'سائق وايت',
-  'سائق باص'
+  'سائق باص',
+  'سائق وردية ليلية',
+  'سائق بديل'
 ] as const;
+
+export const MACHINE_EXEMPT_DRIVER_SUB_JOBS: ReadonlySet<string> = new Set([
+  'سائق وردية ليلية',
+  'سائق بديل'
+]);
+
+export const isMachineExemptDriver = (subJob?: string | null): boolean =>
+  MACHINE_EXEMPT_DRIVER_SUB_JOBS.has(String(subJob || '').trim());
 
 export const SUB_JOB_OPTIONS: string[] = [
   ...DRIVER_SUB_JOBS,
